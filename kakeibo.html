@@ -295,7 +295,8 @@ const EMOJI_ALL=['🍚','🍜','🍱','🍣','🍕','🍔','🍩','🧁','🍺',
 const ASSET_DEFS=[
   {key:'nisa', label:'NISA',  type:'invest',emoji:'📊',color:'#10b981'},
   {key:'ideco',label:'iDeCo', type:'invest',emoji:'🏦',color:'#6366f1'},
-  {key:'futsu',label:'普通預金',type:'cash', emoji:'💰',color:'#8b5cf6'},
+  {key:'futsu',label:'みずほ銀行',type:'cash', emoji:'💰',color:'#8b5cf6'},
+  {key:'futsu2',label:'AOZORA BANK',type:'cash', emoji:'🏧',color:'#06b6d4'},
   {key:'teiki',label:'定期預金',type:'cash', emoji:'🔒',color:'#f59e0b'},
 ];
 
@@ -559,7 +560,7 @@ function defaultState(){
     cats:JSON.parse(JSON.stringify(DEFCATS)),
     exps:[],
     manualPay:{},  // {YYYY-MM_amexThis: 金額, YYYY-MM_rakutenThis: 金額}
-    assets:{nisa:0,ideco:0,futsu:0,teiki:0},
+    assets:{nisa:0,ideco:0,futsu:0,futsu2:0,teiki:0},
     deds:[],
     theme:'light',
     deletedExpIds:{},  // {id: 削除時刻} 削除済み支出のIDを記録し、同期時に復活しないようにする
@@ -1411,6 +1412,7 @@ function renderInvest(){
     <div class="card">
       <div class="ctitle">💰 現金・預金</div>
       <div class="igrid">${cards(cKeys)}</div>
+      <button class="btn bsm" id="btnEditAssets2">✏️ 残高を更新</button>
     </div>
     <div class="card">
       <div class="ctitle">📊 資産構成</div>
@@ -1438,6 +1440,7 @@ function renderInvest(){
   });
 
   document.getElementById('btnEditAssets').onclick=openInvestModal;
+  document.getElementById('btnEditAssets2').onclick=openInvestModal;
 }
 
 // ─────────────────────────────────────────────
